@@ -7,10 +7,15 @@ Author: [david-ct](https://github.com/david-ct) · 30 December 2026
 This proposal adds a second directive, `ini`, to the fragment directive syntax that [Text Fragments](https://wicg.github.io/scroll-to-text-fragment/) introduced. It identifies a passage by the first letter of each of its words, so one short code says both where the passage starts and how long it is.
 
 ```
-Text:            En un lugar de la Mancha
-Text directive:  #:~:text=En%20un%20lugar%20de%20la%20Mancha   (43 characters)
-This proposal:   #:~:ini=euldlm                               (14 characters)
+Text:                          En un lugar de la Mancha
+Text directive, full quote:    #:~:text=En%20un%20lugar%20de%20la%20Mancha   (43 characters)
+Text directive, start and end: #:~:text=En,Mancha                            (18 characters)
+This proposal:                 #:~:ini=euldlm                                (14 characters)
 ```
+
+The start and end form is this short only when those words first appear on the page in this passage. Otherwise it needs more words or context.
+
+**[Try the test page](https://david-ct.github.io/initials-directive/)**: select a passage to get its code, or type a code to find the passage. No browser supports the directive yet, so the page simulates it.
 
 It complements the text directive and does not replace it. The page needs no changes and no element IDs.
 
@@ -90,15 +95,15 @@ Six initials identified more than 99% of passages in documents of up to 5,000 wo
 | Emma | 1,000 | 70.0% | 96.0% | 99.4% | 99.7% | 99.9% |
 | Emma | 5,000 | 34.5% | 87.2% | 98.2% | 99.6% | 99.8% |
 
-The directive was about half as long as the shortest text directive we found for the same passage. Both sides could use context or a start–end range. Figures are median characters, including `#:~:`, for 300 random passages per row in 5,000-word excerpts.
+The directive was about 40–45% shorter than the shortest text directive we found for the same passage. Both sides could use context or a start–end range. The text directive only had to match the passage first, as browsers do, while the code had to match it alone. Figures are median characters, including `#:~:`, for 1,000 random passages per row in 5,000-word excerpts.
 
 | Passage length (words) | Don Quijote, `text` | Don Quijote, `ini` | Emma, `text` | Emma, `ini` |
 | --- | --- | --- | --- | --- |
-| 3 | 26 | 14 | 26 | 14 |
-| 6 | 30 | 14 | 28 | 14 |
-| 12 | 29 | 14 | 28 | 14 |
-| 30 | 30 | 15 | 29 | 15 |
-| 100 | 33 | 15 | 31 | 15 |
+| 3 | 25 | 14 | 24 | 14 |
+| 6 | 25 | 14 | 24 | 14 |
+| 12 | 26 | 14 | 24 | 14 |
+| 30 | 26 | 15 | 25 | 15 |
+| 100 | 28 | 15 | 26 | 15 |
 
 These are two novels, not web pages. Repetitive text such as legal terms, forms and navigation menus should perform worse and still needs testing. No user research has been done yet.
 
@@ -106,7 +111,7 @@ These are two novels, not web pages. Repetitive text such as legal terms, forms 
 
 | Alternative | Advantage | Why it falls short here |
 | --- | --- | --- |
-| Text directive with a minimal start and end | Already supported, readable | About twice as long, and percent-encoding makes it hard to dictate or copy by hand |
+| Text directive with a minimal start and end | Already supported, readable | About 1.7 to 1.9 times as long, and percent-encoding makes it hard to dictate or copy by hand |
 | Hash of the passage | Fixed length, detects any edit | A person cannot compute or check it, and it needs a separate length |
 | Paragraph or word number | Very short | Breaks when anything is added earlier in the page, and counting is error-prone |
 | First two letters of each word | Fewer collisions | Doubles the code to save one or two words |
@@ -137,7 +142,7 @@ The code also hides what it quotes. A reader cannot tell from the link which pas
 
 ## Open questions
 
-1. Is halving the length enough to justify a second directive, or is the ability to write a link by hand the stronger case?
+1. Is a 40–45% shorter link enough to justify a second directive, or is the ability to write a link by hand the stronger case?
 2. Should the name be `ini`, which is short, or `initials`, which is clearer?
 3. When several passages match, should the browser do nothing, or offer the user a choice?
 4. How should a link reveal that the page has changed? Replacing a word with another that has the same initial goes unnoticed.
